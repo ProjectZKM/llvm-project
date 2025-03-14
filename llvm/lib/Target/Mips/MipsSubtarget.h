@@ -129,6 +129,10 @@ class MipsSubtarget : public MipsGenSubtargetInfo {
   // FixR5900 - Enable R5900 short loop erratum fix.
   bool FixR5900;
 
+  // CPU supports div/divu/mod/modu of MIPSr6.
+  bool HasDIVr6;
+  bool HasZKM;
+
   // isLinux - Target system is Linux. Is false we consider ELFOS for now.
   bool IsLinux;
 
@@ -219,6 +223,9 @@ class MipsSubtarget : public MipsGenSubtargetInfo {
   // Use compact branch instructions for R6.
   bool UseCompactBranches = true;
 
+  // All the instructions have the same cost.
+  bool InstSameCost;
+
   /// The minimum alignment known to hold of the stack frame on
   /// entry to the function and which must be maintained by every function.
   Align stackAlignment;
@@ -302,6 +309,8 @@ public:
   bool hasCnMipsP() const { return HasCnMipsP; }
   bool isR5900() const { return IsR5900; }
   bool fixR5900() const { return FixR5900; }
+  bool hasDIVr6() const { return HasDIVr6; }
+  bool hasZKM() const { return HasZKM; }
 
   bool isLittle() const { return IsLittle; }
   bool isABICalls() const { return !NoABICalls; }
@@ -403,6 +412,8 @@ public:
   bool systemSupportsUnalignedAccess() const {
     return hasMips32r6() && !StrictAlign;
   }
+
+  bool isInstSameCost() const { return InstSameCost; }
 
   // Set helper classes
   void setHelperClassesMips16();

@@ -126,11 +126,14 @@ def FeatureMips32r3    : SubtargetFeature<"mips32r3", "MipsArchVersion",
 def FeatureMips32r5    : SubtargetFeature<"mips32r5", "MipsArchVersion",
                                 "Mips32r5", "Mips32r5 ISA Support",
                                 [FeatureMips32r3]>;
+def FeatureDIVr6 : SubtargetFeature<"divr6", "HasDIVr6",
+                                     "true", "Support div/divu/mod/modu instruction from MIPS32r6",
+                                     [FeatureMips32r2]>;
 def FeatureMips32r6    : SubtargetFeature<"mips32r6", "MipsArchVersion",
                                 "Mips32r6",
                                 "Mips32r6 ISA Support [experimental]",
                                 [FeatureMips32r5, FeatureFP64Bit,
-                                 FeatureNaN2008, FeatureAbs2008]>;
+                                 FeatureNaN2008, FeatureAbs2008, FeatureDIVr6]>;
 def FeatureMips64      : SubtargetFeature<"mips64", "MipsArchVersion",
                                 "Mips64", "Mips64 ISA Support",
                                 [FeatureMips5, FeatureMips32]>;
@@ -224,6 +227,14 @@ def FeatureUseCompactBranches
     : SubtargetFeature<"use-compact-branches", "UseCompactBranches", "true",
                        "Use compact branch instructions for MIPS32R6/MIPS64R6">;
 
+def FeatureInstSameCost
+    : SubtargetFeature<"inst-same-cost", "InstSameCost", "true",
+                       "All the instructions have the same cost">;
+
+def FeatureZKM   : SubtargetFeature<"zkm", "HasZKM",
+                                "true", "Mips32r2 with ZKM extension Support",
+                                [FeatureMips32r2, FeatureDIVr6]>;
+
 //===----------------------------------------------------------------------===//
 // Mips Instruction Predicate Definitions.
 //===----------------------------------------------------------------------===//
@@ -288,6 +299,7 @@ def : Proc<"mips1", [FeatureMips1]>;
 def : Proc<"mips2", [FeatureMips2]>;
 def : Proc<"mips32", [FeatureMips32]>;
 def : Proc<"mips32r2", [FeatureMips32r2]>;
+def : Proc<"zkm", [FeatureMips32r2, FeatureInstSameCost, FeatureZKM]>;
 def : Proc<"mips32r3", [FeatureMips32r3]>;
 def : Proc<"mips32r5", [FeatureMips32r5]>;
 def : Proc<"mips32r6", [FeatureMips32r6]>;
