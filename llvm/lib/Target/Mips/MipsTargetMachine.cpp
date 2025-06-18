@@ -211,6 +211,7 @@ public:
   bool addInstSelector() override;
   void addPreEmitPass() override;
   void addPreRegAlloc() override;
+  void addPostRewrite() override;
   bool addIRTranslator() override;
   void addPreLegalizeMachineIR() override;
   bool addLegalizeMachineIR() override;
@@ -251,6 +252,10 @@ bool MipsPassConfig::addInstSelector() {
 void MipsPassConfig::addPreRegAlloc() {
   addPass(createMipsOptimizePICCallPass());
   addPass(createMipsSetMachineRegisterFlagsPass());
+}
+
+void MipsPassConfig::addPostRewrite() {
+  addPass(createMipsLoopReduceHiLoPass());
 }
 
 TargetTransformInfo
