@@ -252,6 +252,7 @@ bool MipsPassConfig::addInstSelector() {
 void MipsPassConfig::addPreRegAlloc() {
   addPass(createMipsOptimizePICCallPass());
   addPass(createMipsSetMachineRegisterFlagsPass());
+  addPass(createMipsOptimizeLoadStoreImmPass());
 }
 
 void MipsPassConfig::addPostRewrite() {

@@ -66,6 +66,7 @@ FunctionPass *createMipsPostLegalizeCombiner(bool IsOptNone);
 FunctionPass *createMipsMulMulBugPass();
 FunctionPass *createMipsSetMachineRegisterFlagsPass();
 FunctionPass *createMipsLoopReduceHiLoPass();
+FunctionPass *createMipsOptimizeLoadStoreImmPass();
 
 InstructionSelector *
 createMipsInstructionSelector(const MipsTargetMachine &, const MipsSubtarget &,
