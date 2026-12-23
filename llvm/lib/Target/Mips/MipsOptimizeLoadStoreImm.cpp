@@ -102,6 +102,8 @@ static bool isInputLoZero(MachineBasicBlock &MBB, Iter I) {
   Register SrcReg = SrcOp.getReg();
 
   for (ReverseIter rI(I); rI != MBB.rend(); rI++) {
+    if (rI->getNumOperands() == 0)
+      continue;
     MachineOperand &Op0 = rI->getOperand(0);
     if (!Op0.isReg())
       continue;
